@@ -1,0 +1,41 @@
+make a app to crawl google workspace
+use venv to maintain.
+
+make on base dir:
+1 websitenameCrawler.py,
+crawledLink.txt,
+discoverdApp.json
+1 output folder.
+
+Destination Google sheet:
+google sheet id: https://docs.google.com/spreadsheets/d/11dJOuTBNW3LhhqjDvV_YLu8a-dp9UL0qBhXZwTrfmBw/edit?gid=2032813412#gid=2032813412
+sheet name: "google_workspace"
+
+it will be in 2 phase. 1 discovery phase, 2 crawling phase.
+
+discovery phase:
+it will clear discoverdapp.json to add fresh discoverd apps.
+it will visit the website hpme page and will discover the app to crawl.
+and will save to discoverdapp.json but before saving it will check the crawledLink.txt.
+if there is link available in crawledLink.txt
+than don't add the appdetail in discoverdapp.json file. 
+after reaching the target count it will call crawling phase.
+
+crawling phase:
+crawling will check if there is any app in discovered_apps.json,
+with crawled = false,
+than strart crawling app which have crawled = false.
+it will crawl in batch of 10.
+if there is no app found with crawled = false than call discovery phase.
+every batch completion will save data in output folder, googlesheet,
+save link in crawledLink.txt, update crawled = true in discoverdApp.json.
+
+
+
+use a browser with undetected chromium to avoid bot detection playwrite .
+keep respected cooldown be polite.
+open wesite.
+gather all available values and save.
+
+
+web page nevigation:
